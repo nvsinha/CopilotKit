@@ -83,6 +83,9 @@ export interface PreparedChannelDelivery {
   channelId: string;
   channelName: string;
   adapter: ChannelDeliveryAdapter;
+  tenant?: { id: string; name?: string };
+  installation?: { id: string };
+  conversation?: { id: string; kind?: string };
   /** Trusted provider surface used to decide whether a response is expected. */
   surfaceKind?:
     | "direct_message"
@@ -102,9 +105,12 @@ export interface PreparedChannelDelivery {
     input: ChannelDeliveryTurnInput;
     actor?: {
       externalUserId: string;
-      kind: "human" | "bot" | "app" | "system";
+      kind: "human" | "bot" | "app" | "system" | "unknown";
       displayName?: string;
+      handle?: string;
+      email?: string;
     };
+    raw?: unknown;
   };
 }
 
